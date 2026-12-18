@@ -1,0 +1,141 @@
+export const CHEAT_SHEET_SECTIONS = [
+  {
+    category: 'Character Classes',
+    items: [
+      {
+        token: '\\d',
+        title: 'Digit',
+        description: 'Matches any ASCII digit from 0 to 9 (equivalent to [0-9]).',
+        examplePattern: '\\d+',
+        exampleMatch: 'Matches "2026" in "Year 2026"',
+      },
+      {
+        token: '\\w',
+        title: 'Word Character',
+        description: 'Matches any ASCII letter, digit, or underscore ([A-Za-z0-9_]).',
+        examplePattern: '\\w+',
+        exampleMatch: 'Matches "user_01" in "id: user_01"',
+      },
+      {
+        token: '\\s',
+        title: 'Whitespace',
+        description: 'Matches spaces, tabs, line feeds, and other Unicode whitespace characters.',
+        examplePattern: '\\s+',
+        exampleMatch: 'Matches spaces or line breaks between words',
+      },
+      {
+        token: '.',
+        title: 'Wildcard (Dot)',
+        description: 'Matches any single character except line terminators (unless the s flag is enabled).',
+        examplePattern: 'a.c',
+        exampleMatch: 'Matches "abc" and "a-c"',
+      },
+      {
+        token: '[abc]',
+        title: 'Character Set',
+        description: 'Matches any single character listed inside the brackets (or ranges like [A-Za-z]).',
+        examplePattern: '[aeiou]',
+        exampleMatch: 'Matches lowercase English vowels',
+      },
+      {
+        token: '[^abc]',
+        title: 'Negated Character Set',
+        description: 'Matches any single character NOT listed inside the brackets (including newlines).',
+        examplePattern: '[^0-9]+',
+        exampleMatch: 'Matches runs of non-digit characters',
+      },
+    ],
+  },
+  {
+    category: 'Anchors & Boundaries',
+    items: [
+      {
+        token: '^',
+        title: 'Start Anchor',
+        description: 'Matches the start of the text, or the start of each line when the m flag is active.',
+        examplePattern: '^Order',
+        exampleMatch: 'Matches "Order" at the beginning of input/line',
+      },
+      {
+        token: '$',
+        title: 'End Anchor',
+        description: 'Matches the end of the text, or the end of each line when the m flag is active.',
+        examplePattern: 'done$',
+        exampleMatch: 'Matches "done" at the end of input/line',
+      },
+      {
+        token: '\\b',
+        title: 'Word Boundary',
+        description: 'Zero-length assertion between a word character (\\w) and a non-word character.',
+        examplePattern: '\\bcat\\b',
+        exampleMatch: 'Matches "cat" but not "catalog"',
+      },
+    ],
+  },
+  {
+    category: 'Quantifiers',
+    items: [
+      {
+        token: '*',
+        title: 'Zero or More',
+        description: 'Matches the preceding token 0 or more times (greedy by default).',
+        examplePattern: 'ab*c',
+        exampleMatch: 'Matches "ac", "abc", "abbc"',
+      },
+      {
+        token: '+',
+        title: 'One or More',
+        description: 'Matches the preceding token 1 or more times.',
+        examplePattern: '\\d+',
+        exampleMatch: 'Matches "7" and "1024"',
+      },
+      {
+        token: '?',
+        title: 'Optional (0 or 1) / Lazy',
+        description: 'Matches 0 or 1 of the preceding token, or makes a preceding quantifier lazy (e.g., +?).',
+        examplePattern: 'https?',
+        exampleMatch: 'Matches both "http" and "https"',
+      },
+      {
+        token: '{n}',
+        title: 'Exact Count',
+        description: 'Matches the preceding token exactly n times.',
+        examplePattern: '\\d{4}',
+        exampleMatch: 'Matches "2026"',
+      },
+      {
+        token: '{n,m}',
+        title: 'Range Count',
+        description: 'Matches the preceding token at least n times and at most m times ({n,} means n or more).',
+        examplePattern: '[A-Z]{2,4}',
+        exampleMatch: 'Matches "EU", "USD", "HTML"',
+      },
+    ],
+  },
+  {
+    category: 'Groups & Alternation',
+    items: [
+      {
+        token: '(...)',
+        title: 'Capturing Group',
+        description: 'Groups tokens together and captures the matched substring by 1-based group number.',
+        examplePattern: '(\\w+)@(\\w+)',
+        exampleMatch: 'Captures username in Group 1 and host in Group 2',
+      },
+      {
+        token: '(?:...)',
+        title: 'Non-Capturing Group',
+        description: 'Groups tokens for quantifiers or alternation without recording a capture group.',
+        examplePattern: '(?:http|https)',
+        exampleMatch: 'Matches "http" or "https" without capturing',
+      },
+      {
+        token: '|',
+        title: 'Alternation (OR)',
+        description: 'Matches either the expression before or the expression after the vertical bar.',
+        examplePattern: 'ERROR|WARN',
+        exampleMatch: 'Matches "ERROR" or "WARN"',
+      },
+    ],
+  },
+];
